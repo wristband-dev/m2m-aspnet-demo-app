@@ -10,7 +10,8 @@
   <p align="center">
     <b>
       <a href="https://wristband.dev">Website</a> • 
-      <a href="https://docs.wristband.dev/">Documentation</a>
+      <a href="https://docs.wristband.dev/">Documentation</a> • 
+      <a href="https://docs.wristband.dev/llms.txt">LLMs.txt</a>
     </b>
   </p>
 </div>
@@ -34,12 +35,12 @@ This is a C# Server that demonstrates the following:
 
 ## Requirements
 
-This demo app requires .NET SDK 8.0 or higher for the C# server that runs. If you don't have it installed already, you can download and install it from the official .NET website:
+This demo app requires .NET SDK 10.0 or higher for the C# server that runs. If you don't have it installed already, you can download and install it from the official .NET website:
 1. Visit [https://dotnet.microsoft.com/download](https://dotnet.microsoft.com/download).
 2. Download and run the latest .NET SDK installer for your operating system.
 3. Verify the installation by opening a terminal or command prompt and running:
 ```bash
-dotnet --version # Should show 8.0.x or higher
+dotnet --version # Should show 10.0.x or higher
 ```
 
 <br>
@@ -185,7 +186,7 @@ The demo server consists of two REST APIs: one that can be called without the ne
 
 ### Getting New Access Tokens
 
-An instance of `WristbandM2MAuthService` is injecteded into the `ProtectedApiClient`, which the Public API uses for making requests to the Protected API.  With each request made to the Protected API, the code logic uses `WristbandM2MAuthService` to get the access from the local memory cache as long as it exists and is not expired.  If both conditions are met, it will stick the access token in the Authorization header automatically.  Otherwise, it won't proceed with the original downstream request until an attempt to get a new access token is complete.  Wristband's Token Endpoint gets called with the Client Credentials grant type to get a new token, and the new token will be saved to local memory cache along with the new expiration time.
+An instance of `WristbandM2MAuthService` is injected into the `ProtectedApiClient`, which the Public API uses for making requests to the Protected API.  With each request made to the Protected API, the code logic uses `WristbandM2MAuthService` to get the access token from the local memory cache as long as it exists and is not expired.  If both conditions are met, it will stick the access token in the Authorization header automatically.  Otherwise, it won't proceed with the original downstream request until an attempt to get a new access token is complete.  Wristband's Token Endpoint gets called with the Client Credentials grant type to get a new token, and the new token will be saved to local memory cache along with the new expiration time.
 
 <br>
 

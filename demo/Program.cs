@@ -37,11 +37,11 @@ builder.Services.ConfigureHttpJsonOptions(json =>
 // Configure Wristband M2M Auth.
 builder.Services.AddWristbandM2MAuth(options =>
 {
-    options.WristbandApplicationDomain = builder.Configuration["APPLICATION_VANITY_DOMAIN"];
+    options.WristbandApplicationVanityDomain = builder.Configuration["APPLICATION_VANITY_DOMAIN"];
     options.ClientId = builder.Configuration["CLIENT_ID"];
     options.ClientSecret = builder.Configuration["CLIENT_SECRET"];
     options.BackgroundTokenRefreshInterval = TimeSpan.FromHours(1);
-    options.TokenExpiryBuffer = TimeSpan.FromMinutes(5);
+    options.TokenExpirationBuffer = TimeSpan.FromMinutes(5);
 });
 
 // Register JWT Bearer authentication with Wristband JWKS validation
